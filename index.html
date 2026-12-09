@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nautis Ads | Tráfego pago com direção</title>
+<meta name="description" content="Gestão de tráfego pago no Google e na Meta, com rastreamento de conversões e dashboards para validar resultados.">
+<meta name="theme-color" content="#030617">
+<meta property="og:title" content="Nautis Ads | Tráfego pago com direção">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="progresso"></div>
+<canvas id="ceu" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="grad2" x1="20" y1="80" x2="84" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#3d6bff"/><stop offset="1" stop-color="#1fe0ff"/></linearGradient><linearGradient id="grad" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#4d7cff"/><stop offset="1" stop-color="#1fd1f9"/></linearGradient></defs>
+  <symbol id="marca" viewBox="12 14 82 76"><path d="M26 76V31L68 71V27M54 39L68 24L82 39" fill="none" stroke="url(#grad2)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="76" r="10.500" fill="#fff"/><circle cx="26" cy="76" r="4" fill="#2450e8"/></symbol>
+</svg>
+
+<header>
+  <nav class="wrap" aria-label="Principal">
+    <a href="#inicio" class="logo" aria-label="Nautis Ads"><svg><use href="#marca"/></svg><span>nautis<b>ads</b></span></a>
+    <div class="menu" id="menu">
+      <a href="#mapa">No mapa</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#rastreamento">Rastreamento</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#simulador">Simulador</a>
+    </div>
+    <a href="#contato" class="btn pequeno">Falar agora</a>
+    <button id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="wrap duas">
+    <div>
+      <span class="kicker">Google Ads · Meta Ads · Rastreamento</span>
+      <h1>Tráfego pago com <span class="grad">direção.</span></h1>
+      <p class="lead">Colocamos o seu negócio na frente de quem quer comprar e medimos cada passo até a venda.</p>
+      <div class="acoes">
+        <a href="#contato" class="btn magnetico">Traçar minha rota</a>
+        <a href="#simulador" class="btn vazado magnetico">Simular minha verba</a>
+      </div>
+    </div>
+    <div class="palco">
+      <svg id="bussola" viewBox="0 0 400 400" role="img" aria-label="Bússola que aponta para o cursor">
+      <circle cx="200" cy="200" r="188" fill="#070e33" stroke="url(#grad)" stroke-width="3"/>
+      <g id="marcas" stroke="#8ea4e8" stroke-opacity=".6"></g>
+      <circle class="orbita" cx="200" cy="200" r="112" fill="none" stroke="#1fd1f9" stroke-opacity=".4" stroke-dasharray="3 9"/>
+      <g fill="#eef3ff" font-family="Poppins,sans-serif" font-weight="800" font-size="22" text-anchor="middle">
+        <text x="200" y="68" fill="#1fd1f9">N</text><text x="344" y="208">L</text><text x="200" y="350">S</text><text x="56" y="208">O</text>
+      </g>
+      <g id="agulha"><path d="M200 84L220 200H180Z" fill="url(#grad)"/><path d="M200 316L180 200H220Z" fill="#eef3ff" fill-opacity=".35"/></g>
+      <circle cx="200" cy="200" r="14" fill="#030617" stroke="#eef3ff" stroke-width="4"/>
+    </svg>
+      <div class="etapa e1"><b>Clique</b><span>no seu anúncio</span></div>
+      <div class="etapa e2"><b>Contato</b><span>no seu WhatsApp</span></div>
+      <div class="etapa e3"><b>Venda</b><span>medida no painel</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="mapa">
+  <div class="wrap">
+    <div class="centro revela">
+      <span class="kicker">Presença local</span>
+      <h2>Seu negócio <span class="grad">apareceu no mapa?</span></h2>
+      <p class="lead">Quando alguém pesquisa perto de você, quem aparece primeiro tem a chance de vender.</p>
+    </div>
+    <div class="mapa revela" id="area">
+      <img src="img/mapa.svg" alt="Mapa ilustrativo de uma cidade">
+      <svg class="rotas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M38 62 H56 V40 H71" pathLength="1"/></svg>
+      <div class="pessoa" style="left:38%;top:62%"><span>Cliente</span></div>
+      <div class="pin" style="left:19%;top:42%"><span>Concorrente A</span></div>
+      <div class="pin" style="left:54%;top:23%"><span>Concorrente B</span></div>
+      <div class="pin" style="left:80%;top:70%"><span>Concorrente C</span></div>
+      <div class="pin voce" style="left:71%;top:40%"><span>Seu negócio</span></div>
+      <aside class="resultados">
+        <div class="busca"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><span id="digita"></span></div>
+        <ol id="lista">
+          <li class="meu"><b>Seu negócio</b><small>Anúncio</small></li>
+          <li><b>Concorrente A</b><small>a 600 m</small></li>
+          <li><b>Concorrente B</b><small>a 900 m</small></li>
+        </ol>
+        <button class="btn" id="anunciar" type="button" aria-pressed="false">Ligar meus anúncios</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="revela">
+      <span class="kicker">O que fazemos</span>
+      <h2>Do anúncio ao <span class="grad">relatório.</span></h2>
+    </div>
+    <div class="grade">
+      <article class="card revela"><img src="img/busca.svg" alt="" loading="lazy"><div><h3>Google Ads</h3><p>Pesquisa, Maps e YouTube para alcançar quem já procura o que você vende.</p></div></article>
+      <article class="card revela"><img src="img/social.svg" alt="" loading="lazy"><div><h3>Meta Ads</h3><p>Anúncios no Instagram e no Facebook que geram interesse e conversas.</p></div></article>
+      <article class="card revela"><img src="img/rastreio.svg" alt="" loading="lazy"><div><h3>Tagueamento</h3><p>Conversões configuradas e testadas para saber o que traz resultado.</p></div></article>
+      <article class="card revela"><img src="img/dashboard.svg" alt="" loading="lazy"><div><h3>Dashboards</h3><p>Investimento, contatos e vendas reunidos para decidir com clareza.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="rastreamento">
+  <div class="wrap">
+    <div class="centro revela">
+      <span class="kicker">Rastreamento de conversões</span>
+      <h2>Cada clique <span class="grad">deixa um sinal.</span></h2>
+      <p class="lead">Escolha uma ação do cliente e veja para onde a informação vai.</p>
+    </div>
+    <div class="painel revela">
+      <div class="abas acoes-cliente" role="group" aria-label="Ação do cliente">
+        <button type="button" aria-pressed="false" data-nome="Visitou a página" data-ga="page_view" data-meta="PageView" data-ads="">Visitou a página</button>
+        <button type="button" aria-pressed="false" data-nome="Chamou no WhatsApp" data-ga="generate_lead" data-meta="Contact" data-ads="conversão: lead">Chamou no WhatsApp</button>
+        <button type="button" aria-pressed="true" data-nome="Comprou" data-ga="purchase" data-meta="Purchase" data-ads="conversão: compra">Comprou</button>
+      </div>
+      <div class="no origem on"><b>Gerenciador de tags</b><span id="gtm">Comprou</span></div>
+      <svg class="fios" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V20H100V60M300 0V60M300 20H500V60"/></svg>
+      <div class="destinos">
+        <div class="no on" id="d-ga"><b>GA4</b><span>purchase</span></div>
+        <div class="no on" id="d-ads"><b>Google Ads</b><span>conversão: compra</span></div>
+        <div class="no on" id="d-meta"><b>Meta Pixel + API</b><span>Purchase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap">
+    <div class="centro revela">
+      <span class="kicker">Validação de resultados</span>
+      <h2>Um painel para <span class="grad">decidir.</span></h2>
+      <p class="lead">Passe pelo gráfico e ajuste o custo máximo por venda.</p>
+    </div>
+    <div class="painel revela">
+      <div class="topo">
+        <div class="abas" role="group" aria-label="Indicador">
+          <button type="button" data-m="contatos" aria-pressed="true">Contatos</button>
+          <button type="button" data-m="cpl" aria-pressed="false">Custo por contato</button>
+        </div>
+        <small>Dados de demonstração</small>
+      </div>
+      <canvas id="grafico" role="img" aria-label="Evolução em 12 semanas, com dados de demonstração"></canvas>
+      <label class="meta">Custo máximo por venda <output id="o-meta"></output><input type="range" id="meta" min="30" max="200" step="5" value="90"></label>
+      <div class="canais">
+        <div class="canal" data-v="1500" data-s="24"><b>Google Pesquisa</b></div>
+        <div class="canal" data-v="1200" data-s="15"><b>Instagram</b></div>
+        <div class="canal" data-v="800" data-s="5"><b>Facebook</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="simulador">
+  <div class="wrap">
+    <div class="centro revela">
+      <span class="kicker">Simulador</span>
+      <h2>Quanto a sua verba <span class="grad">pode render?</span></h2>
+    </div>
+    <div class="painel duas revela">
+      <div>
+        <label>Verba mensal <output id="o-verba"></output><input type="range" id="verba" min="500" max="20000" step="500" value="3000"></label>
+        <label>Custo por clique <output id="o-cpc"></output><input type="range" id="cpc" min="0.3" max="8" step="0.1" value="1.5"></label>
+        <label>Cliques que viram contato <output id="o-taxa"></output><input type="range" id="taxa" min="1" max="20" value="5"></label>
+        <label>Contatos que viram venda <output id="o-fecha"></output><input type="range" id="fecha" min="1" max="50" value="15"></label>
+        <label>Valor médio da venda <output id="o-ticket"></output><input type="range" id="ticket" min="50" max="3000" step="50" value="300"></label>
+      </div>
+      <div class="funil">
+        <div><span>Cliques</span><strong id="cliques"></strong></div>
+        <div><span>Contatos</span><strong id="contatos"></strong></div>
+        <div><span>Vendas</span><strong id="vendas"></strong></div>
+        <p>Faturamento estimado<strong id="fatura"></strong></p>
+        <small>Conta feita com os valores que você escolheu. Não é promessa de resultado.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap estreito">
+    <div class="revela"><span class="kicker">Dúvidas</span><h2>Antes de <span class="grad">partir.</span></h2></div>
+    <details class="revela"><summary>A verba dos anúncios está incluída na gestão?</summary><p>Não. A verba é paga às plataformas, e a gestão é cobrada à parte.</p></details>
+    <details class="revela"><summary>Em quanto tempo aparecem resultados?</summary><p>Os primeiros dados chegam nos primeiros dias. Para otimizar com segurança, o comum é acompanhar algumas semanas.</p></details>
+    <details class="revela"><summary>Vocês garantem vendas?</summary><p>Não. Garantimos método, acompanhamento e transparência. A venda também depende de oferta, preço e atendimento.</p></details>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap estreito centro revela">
+    <h2>Pronto para navegar na <span class="grad">direção certa?</span></h2>
+    <p class="lead">Você revisa a mensagem antes de enviar pelo WhatsApp.</p>
+    <form id="form">
+      <input name="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name" required>
+      <input name="empresa" placeholder="Nome da empresa" aria-label="Nome da empresa" autocomplete="organization" required>
+      <button class="btn">Enviar pelo WhatsApp</button>
+      <p class="aviso" id="aviso" role="status"></p>
+      <small>Este site não armazena os dados do formulário.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="#inicio" class="logo" aria-label="Nautis Ads"><svg><use href="#marca"/></svg><span>nautis<b>ads</b></span></a><p>© 2026 Nautis Ads</p></div></footer>
+<a href="#contato" id="flutuante" class="btn">Falar agora</a>
+<script src="script.js"></script>
+</body>
+</html>
